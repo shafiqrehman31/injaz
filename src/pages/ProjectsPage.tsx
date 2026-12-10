@@ -6,6 +6,7 @@ import { EPC_CONTRACTORS, ProjectItem } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 
 export const ProjectsPage: React.FC = () => {
   const { t } = useLanguage();
@@ -41,7 +42,7 @@ export const ProjectsPage: React.FC = () => {
             'سجل حافل بالتنفيذ المباشر والباطن لصالح أرامكو السعودية والهيئة الملكية وسابك ومرافق وياسرف وكبرى شركات المقاولات العالمية.'
         )}
         breadcrumb={t(navMeta?.en || 'Projects', navMeta?.ar || 'المشاريع')}
-        image="/src/assets/images/industrial_logistics_complex_1796898634339.jpg"
+        image={MEDIA_ASSETS.industrialComplex}
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">

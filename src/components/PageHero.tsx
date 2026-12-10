@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { resolveMediaUrl } from '../data/mediaAssets';
 
 interface PageHeroProps {
   title: string;
@@ -39,7 +40,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
         aria-hidden="true"
       >
         <img
-          src={image}
+          src={resolveMediaUrl(image, '/images/pdf_extracted/img_158_3000x1688.jpg')}
           alt=""
           referrerPolicy="no-referrer"
           className="w-full h-[125%] -top-[10%] relative object-cover opacity-85 sm:opacity-90"

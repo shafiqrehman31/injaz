@@ -26,6 +26,7 @@ import {
 } from '../data/companyData';
 import { DEFAULT_LEGAL_PAGES, LegalPageItem } from '../data/legalData';
 import { DEFAULT_EMAIL_TEMPLATES } from '../data/emailTemplatesData';
+import { MEDIA_ASSETS, resolveMediaUrl } from '../data/mediaAssets';
 
 export interface SiteSettings {
   brandEn: string;
@@ -135,51 +136,12 @@ const CmsContext = createContext<CmsContextValue | undefined>(undefined);
 
 const sanitizeId = (raw: string) => raw.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120) || 'item';
 
-const LEGACY_IMAGE_REPLACEMENTS: Record<string, string> = {
-  '/images/pdf_extracted/flate_507_480x640.png': '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
-  '/images/pdf_extracted/flate_503_611x719.png': '/images/pdf_extracted/img_505_547x610.jpg',
-  '/images/pdf_extracted/flate_504_499x714.png': '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
-  '/images/pdf_extracted/flate_506_480x640.png': '/images/pdf_extracted/img_493_768x576.jpg',
-  '/images/pdf_extracted/flate_397_1024x683.png': '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-  '/images/pdf_extracted/flate_394_723x457.png': '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-  '/images/pdf_extracted/flate_395_677x506.png': '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-  '/images/pdf_extracted/flate_396_840x630.png': '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
-  '/images/pdf_extracted/flate_405_1440x735.png': '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-  '/images/pdf_extracted/flate_407_665x800.png': '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-  '/images/pdf_extracted/flate_416_1078x704.png': '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
-  '/images/pdf_extracted/img_406_1000x563.jpg': '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
-};
-
-const LEGACY_CLIENT_LOGO_REPLACEMENTS: Record<string, string> = {
-  '/images/clients/aramco.png': '/images/clients/aramco.svg',
-  '/images/clients/sabic.png': '/images/clients/sabic.svg',
-  '/images/clients/pif.png': '/images/clients/pif.svg',
-  '/images/clients/neom.png': '/images/clients/neom.svg',
-  '/images/clients/maaden.png': '/images/clients/maaden.svg',
-  '/images/clients/kaust_text.png': '/images/clients/kaust_text.svg',
-  '/images/clients/kaust.png': '/images/clients/kaust_text.svg',
-  '/images/clients/hadeed.png': '/images/clients/hadeed.svg',
-  '/images/clients/kafd.png': '/images/clients/kafd.svg',
-  '/images/clients/amaala.png': '/images/clients/amaala.svg',
-  '/images/clients/matarat.png': '/images/clients/matarat.svg',
-  '/images/clients/roshn.png': '/images/clients/roshn.svg',
-  '/images/clients/seven.png': '/images/clients/seven.jpg',
-  '/images/clients/qiddiya.png': '/images/clients/qiddiya.svg',
-  '/images/clients/chevron.png': '/images/clients/chevron.svg',
-  '/images/clients/sinopec.png': '/images/clients/sinopec.svg',
-  '/images/clients/albayroni.png': '/images/clients/albayroni.jpg',
-  '/images/clients/aldrees.png': '/images/clients/aldrees.jpg',
-  '/images/clients/extra.png': '/images/clients/extra.svg',
-};
-
-const sanitizeMediaUrl = (url: string | undefined, fallback = '/src/assets/images/hero_saudi_infrastructure_1796898633684.jpg') => {
-  if (!url) return fallback;
-  return LEGACY_IMAGE_REPLACEMENTS[url] || url;
+const sanitizeMediaUrl = (url: string | undefined, fallback = MEDIA_ASSETS.heroSaudiInfra) => {
+  return resolveMediaUrl(url, fallback);
 };
 
 const sanitizeClientLogoUrl = (url: string | undefined) => {
-  if (!url) return '/images/clients/aramco.svg';
-  return LEGACY_CLIENT_LOGO_REPLACEMENTS[url] || url;
+  return resolveMediaUrl(url, '/images/clients/aramco.svg');
 };
 
 export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

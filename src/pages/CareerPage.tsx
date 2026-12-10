@@ -3,6 +3,7 @@ import { Briefcase, MapPin, CheckCircle2, Send } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useCms } from '../context/CmsContext';
 import { PageHero } from '../components/PageHero';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 
 export const CareerPage: React.FC = () => {
   const { t } = useLanguage();
@@ -93,7 +94,7 @@ export const CareerPage: React.FC = () => {
             'انضم إلى فريقنا الذي يضم أكثر من 500 مهندس وضابط سلامة وفني لحام ومشغلي معدات معتمدين في مشاريع المملكة.'
         )}
         breadcrumb={t(navMeta?.en || 'Career', navMeta?.ar || 'الوظائف')}
-        image="/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg"
+        image={MEDIA_ASSETS.heavyFleet}
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">

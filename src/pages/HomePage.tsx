@@ -18,6 +18,7 @@ import { ProjectItem } from '../data/companyData';
 import { ResilientImage } from '../components/ResilientImage';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { CredentialsSection } from '../components/CredentialsSection';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 
 export const HomePage: React.FC = () => {
   const { dir, t } = useLanguage();
@@ -58,9 +59,16 @@ export const HomePage: React.FC = () => {
           aria-hidden="true"
         >
           <img
-            src="/src/assets/images/hero_saudi_infrastructure_1796898633684.jpg"
+            src={MEDIA_ASSETS.heroSaudiInfra}
             alt=""
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (!target.dataset.fallbackApplied) {
+                target.dataset.fallbackApplied = '1';
+                target.src = '/images/pdf_extracted/img_158_3000x1688.jpg';
+              }
+            }}
             className="w-full h-[125%] -top-[8%] relative object-cover opacity-100"
           />
         </motion.div>

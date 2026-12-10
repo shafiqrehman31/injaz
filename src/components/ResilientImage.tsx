@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Building2 } from 'lucide-react';
+import { resolveMediaUrl } from '../data/mediaAssets';
 
 interface ResilientImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackTitle?: string;
@@ -12,9 +13,14 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   fallbackTitle,
   ...props
 }) => {
+  const resolvedSrc = resolveMediaUrl(src, '');
   const [failed, setFailed] = useState(false);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
+
+  if (failed || !resolvedSrc) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B323D] to-[#124857] text-white/80 p-6 text-center ${className}`}
@@ -31,7 +37,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}

@@ -9,6 +9,7 @@ import {
 } from '../data/companyData';
 import { PageHero } from '../components/PageHero';
 import { ResilientImage } from '../components/ResilientImage';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 
 export const ServicesPage: React.FC = () => {
   const { dir, t } = useLanguage();
@@ -55,7 +56,7 @@ export const ServicesPage: React.FC = () => {
             'سبعة أقسام متخصصة تشمل السياج الأمني بمواصفات أرامكو، أنظمة المراقبة الذكية، الأعمال الميكانيكية والحديد، الحفر، السفلتة، الأعمال المدنية، وتوريد الكوادر المعتمدة.'
         )}
         breadcrumb={t(navMeta?.en || 'Services', navMeta?.ar || 'الخدمات')}
-        image="/src/assets/images/steel_structure_erection_1796898631267.jpg"
+        image={MEDIA_ASSETS.steelStructure}
       />
 
       {/* Interactive Division Explorer */}

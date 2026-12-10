@@ -1,3 +1,5 @@
+import { MEDIA_ASSETS } from './mediaAssets';
+
 export interface BilingualText {
   en: string;
   ar: string;
@@ -136,9 +138,9 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       en: 'Hikvision TandemVu PTZ & Enterprise Biometric Access Integration',
       ar: 'تكامل كاميرات Hikvision TandemVu وأنظمة الدخول البيومترية',
     },
-    image: '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+    image: MEDIA_ASSETS.securityPtz,
     gallery: [
-      '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+      MEDIA_ASSETS.securityPtz,
       '/images/pdf_extracted/img_505_547x610.jpg',
       '/images/pdf_extracted/img_493_768x576.jpg',
       '/images/pdf_extracted/img_497_546x728.jpg',
@@ -176,11 +178,11 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       en: 'International Safety & ASME / NFPA Compliance',
       ar: 'الالتزام بالمعايير الدولية للسلامة والجودة',
     },
-    image: '/src/assets/images/steel_structure_erection_1796898631267.jpg',
+    image: MEDIA_ASSETS.steelStructure,
     gallery: [
-      '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-      '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-      '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
+      MEDIA_ASSETS.steelStructure,
+      MEDIA_ASSETS.mepPiping,
+      MEDIA_ASSETS.industrialComplex,
     ],
   },
   {
@@ -214,7 +216,7 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       '/images/pdf_extracted/img_431_480x640.jpg',
       '/images/pdf_extracted/img_430_480x640.jpg',
       '/images/pdf_extracted/img_432_468x624.jpg',
-      '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
+      MEDIA_ASSETS.heavyFleet,
     ],
   },
   {
@@ -313,11 +315,11 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
         'خدمات التموين والإعاشة: وجبات متوازنة وعالية الجودة للعمال والكوادر الإدارية',
       ],
     },
-    image: '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
+    image: MEDIA_ASSETS.heavyFleet,
     gallery: [
-      '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
+      MEDIA_ASSETS.heavyFleet,
       '/images/pdf_extracted/img_433_747x497.jpg',
-      '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
+      MEDIA_ASSETS.industrialComplex,
     ],
   },
 ];
@@ -405,11 +407,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: ['Structural steel erection & rigging', 'Process piping, HVAC & firefighting pipelines', 'Aramco-certified 6G welders & mechanical crews'],
       ar: ['تركيب الهياكل الفولاذية والرافعات', 'تمديد الأنابيب والتكييف وشبكات الحريق', 'فنيو لحام 6G وكوادر ميكانيكية معتمدة'],
     },
-    image: '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
+    image: MEDIA_ASSETS.mepPiping,
     gallery: [
-      '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-      '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-      '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
+      MEDIA_ASSETS.mepPiping,
+      MEDIA_ASSETS.steelStructure,
+      MEDIA_ASSETS.industrialComplex,
     ],
   },
   {
@@ -464,9 +466,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: ['PTZ surveillance camera masts & remote cloud monitoring', 'Biometric access control & gate security integration', 'Residential civil & concrete finishing works'],
       ar: ['أعمدة كاميرات المراقبة PTZ والمراقبة السحابية', 'أنظمة التحكم البيومترية بالدخول والأمن', 'الأعمال المدنية والخرسانية للمباني السكنية'],
     },
-    image: '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+    image: MEDIA_ASSETS.securityPtz,
     gallery: [
-      '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+      MEDIA_ASSETS.securityPtz,
       '/images/pdf_extracted/img_505_547x610.jpg',
       '/images/pdf_extracted/img_493_768x576.jpg',
       '/images/pdf_extracted/img_420_700x700.jpg',
@@ -494,11 +496,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
       en: ['Multi-bay industrial steel structure erection', 'Heavy crane rigging & equipment installation', 'Certified scaffolding erection & dismantling'],
       ar: ['تركيب الهياكل الفولاذية متعددة الباكيات', 'أعمال الرافعات الثقيلة وتثبيت المعدات', 'تركيب وفك السقالات الصناعية المعتمدة'],
     },
-    image: '/src/assets/images/steel_structure_erection_1796898631267.jpg',
+    image: MEDIA_ASSETS.steelStructure,
     gallery: [
-      '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-      '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
-      '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
+      MEDIA_ASSETS.steelStructure,
+      MEDIA_ASSETS.industrialComplex,
+      MEDIA_ASSETS.mepPiping,
     ],
   },
 ];
@@ -538,7 +540,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g5',
-    src: '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+    src: MEDIA_ASSETS.securityPtz,
     title: { en: 'Perimeter PTZ Surveillance Camera Mast', ar: 'برج كاميرا مراقبة PTZ لتأمين المحيط' },
     category: 'security',
     categoryLabel: { en: 'Security Systems', ar: 'الأنظمة الأمنية' },
@@ -554,7 +556,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g7',
-    src: '/src/assets/images/steel_structure_erection_1796898631267.jpg',
+    src: MEDIA_ASSETS.steelStructure,
     title: { en: 'Structural Steel Truss & Crane Erection', ar: 'تركيب الجملونات والهياكل الفولاذية' },
     category: 'mechanical',
     categoryLabel: { en: 'Mechanical & Steel', ar: 'الميكانيكا والحديد' },
@@ -562,7 +564,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g8',
-    src: '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
+    src: MEDIA_ASSETS.industrialComplex,
     title: { en: 'Industrial Steel Logistics Complex', ar: 'مجمع المستودعات والمنشآت الفولاذية' },
     category: 'mechanical',
     categoryLabel: { en: 'Mechanical & Steel', ar: 'الميكانيكا والحديد' },
@@ -570,7 +572,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g9',
-    src: '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
+    src: MEDIA_ASSETS.mepPiping,
     title: { en: 'Industrial MEP & Chiller Plant Piping', ar: 'تصميم وتمديد أنظمة الأنابيب والميكانيكا' },
     category: 'mechanical',
     categoryLabel: { en: 'Mechanical & Steel', ar: 'الميكانيكا والحديد' },
@@ -626,7 +628,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'g16',
-    src: '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
+    src: MEDIA_ASSETS.heavyFleet,
     title: { en: 'Heavy Excavator & Wheel Loader Fleet', ar: 'أسطول الحفارات والشيولات في الموقع' },
     category: 'earthwork',
     categoryLabel: { en: 'Earth Works', ar: 'الأعمال الترابية' },

@@ -50,6 +50,7 @@ import {
 } from '../lib/firebase';
 import { useCms, DEFAULT_SITE_SETTINGS, SiteSettings } from '../context/CmsContext';
 import { DEFAULT_EMAIL_TEMPLATES, EmailTemplateItem } from '../data/emailTemplatesData';
+import { MEDIA_ASSETS, resolveMediaUrl } from '../data/mediaAssets';
 
 const BOOTSTRAPPED_ADMINS = [
   'shafiq.rehman31@gmail.com',
@@ -57,12 +58,12 @@ const BOOTSTRAPPED_ADMINS = [
 ];
 
 const GALLERY_PRESET_IMAGES = [
-  '/src/assets/images/hero_saudi_infrastructure_1796898633684.jpg',
-  '/src/assets/images/steel_structure_erection_1796898631267.jpg',
-  '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
-  '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
-  '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
-  '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
+  MEDIA_ASSETS.heroSaudiInfra,
+  MEDIA_ASSETS.steelStructure,
+  MEDIA_ASSETS.mepPiping,
+  MEDIA_ASSETS.securityPtz,
+  MEDIA_ASSETS.heavyFleet,
+  MEDIA_ASSETS.industrialComplex,
   '/images/pdf_extracted/img_493_768x576.jpg',
   '/images/pdf_extracted/img_494_468x624.jpg',
   '/images/pdf_extracted/img_497_546x728.jpg',
@@ -1185,7 +1186,7 @@ const GalleryManager: React.FC<{ gallery: any[]; notify: (m: string) => void }> 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[600px] overflow-y-auto">
           {gallery.map((item) => (
             <div key={item.id} className="border border-slate-200 rounded p-3 flex gap-3 items-center">
-              <img src={item.src} alt={item.title.en} className="w-16 h-14 object-cover rounded shrink-0 bg-slate-100" />
+              <img src={resolveMediaUrl(item.src)} alt={item.title.en} className="w-16 h-14 object-cover rounded shrink-0 bg-slate-100" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold text-[#0B323D] truncate">{item.title.en}</p>
                 <p className="text-[11px] text-[#1A6FA8]">{item.category}</p>
@@ -1473,7 +1474,7 @@ const ProjectsManager: React.FC<{ projects: any[]; notify: (m: string) => void }
           {projects.map((p) => (
             <div key={p.id} className="py-3 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <img src={p.image} alt={p.title.en} className="w-14 h-12 object-cover rounded shrink-0" />
+                <img src={resolveMediaUrl(p.image)} alt={p.title.en} className="w-14 h-12 object-cover rounded shrink-0" />
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-[#0B323D] truncate">{p.title.en}</p>
                   <p className="text-xs text-slate-500 truncate">{p.client.en}</p>
@@ -1701,7 +1702,7 @@ const ClientsManager: React.FC<{ clients: any[]; notify: (m: string) => void }> 
             <div key={c.id} className="border border-slate-200 rounded p-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-10 bg-white border border-slate-200 rounded flex items-center justify-center p-1.5 shrink-0">
-                  <img src={c.logo} alt={c.name.en} className="max-h-full max-w-full object-contain" />
+                  <img src={resolveMediaUrl(c.logo, '')} alt={c.name.en} className="max-h-full max-w-full object-contain" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-[#0B323D] truncate">{c.name.en}</p>
