@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { resolveMediaUrl } from '../data/mediaAssets';
+import { getFallbackMediaUrl, resolveMediaUrl } from '../data/mediaAssets';
 
 interface PageHeroProps {
   title: string;
@@ -27,6 +27,7 @@ export const PageHero: React.FC<PageHeroProps> = ({
 
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const Chevron = dir === 'rtl' ? ChevronLeft : ChevronRight;
+  const resolvedImage = resolveMediaUrl(image, '/images/pdf_extracted/img_158_3000x1688.jpg');
 
   return (
     <section
@@ -40,9 +41,16 @@ export const PageHero: React.FC<PageHeroProps> = ({
         aria-hidden="true"
       >
         <img
-          src={resolveMediaUrl(image, '/images/pdf_extracted/img_158_3000x1688.jpg')}
+          src={resolvedImage}
           alt=""
           referrerPolicy="no-referrer"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (!target.dataset.fallbackApplied) {
+              target.dataset.fallbackApplied = '1';
+              target.src = getFallbackMediaUrl(resolvedImage) || '/images/pdf_extracted/img_158_3000x1688.jpg';
+            }
+          }}
           className="w-full h-[125%] -top-[10%] relative object-cover opacity-85 sm:opacity-90"
         />
       </motion.div>

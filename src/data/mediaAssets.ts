@@ -1,9 +1,18 @@
-import heroSaudiInfraImg from '../assets/images/hero_saudi_infrastructure_1796898633684.jpg';
-import steelStructureImg from '../assets/images/steel_structure_erection_1796898631267.jpg';
-import mepIndustrialPipingImg from '../assets/images/mep_industrial_piping_1796898631817.jpg';
-import securityPtzSurveillanceImg from '../assets/images/security_ptz_surveillance_1796898632719.jpg';
-import heavyEarthworkFleetImg from '../assets/images/heavy_earthwork_fleet_1796898633025.jpg';
-import industrialLogisticsComplexImg from '../assets/images/industrial_logistics_complex_1796898634339.jpg';
+const bundledSrcImages = import.meta.glob('../assets/images/*.jpg', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+const resolveBundledOrPublic = (filename: string): string => {
+  return bundledSrcImages[`../assets/images/${filename}`] || `/images/showcase/${filename}`;
+};
+
+const heroSaudiInfraImg = resolveBundledOrPublic('hero_saudi_infrastructure_1796898633684.jpg');
+const steelStructureImg = resolveBundledOrPublic('steel_structure_erection_1796898631267.jpg');
+const mepIndustrialPipingImg = resolveBundledOrPublic('mep_industrial_piping_1796898631817.jpg');
+const securityPtzSurveillanceImg = resolveBundledOrPublic('security_ptz_surveillance_1796898632719.jpg');
+const heavyEarthworkFleetImg = resolveBundledOrPublic('heavy_earthwork_fleet_1796898633025.jpg');
+const industrialLogisticsComplexImg = resolveBundledOrPublic('industrial_logistics_complex_1796898634339.jpg');
 
 export const MEDIA_ASSETS = {
   heroSaudiInfra: heroSaudiInfraImg,
@@ -60,6 +69,15 @@ export const LEGACY_CLIENT_LOGO_REPLACEMENTS: Record<string, string> = {
   '/images/clients/extra.png': '/images/clients/extra.svg',
 };
 
+const PDF_SHOWCASE_FALLBACKS: Array<[string, string]> = [
+  ['hero_saudi_infrastructure', '/images/pdf_extracted/img_158_3000x1688.jpg'],
+  ['steel_structure_erection', '/images/pdf_extracted/img_702_2074x1556.jpg'],
+  ['mep_industrial_piping', '/images/pdf_extracted/img_421_840x630.jpg'],
+  ['security_ptz_surveillance', '/images/pdf_extracted/img_493_768x576.jpg'],
+  ['heavy_earthwork_fleet', '/images/pdf_extracted/img_433_747x497.jpg'],
+  ['industrial_logistics_complex', '/images/pdf_extracted/img_729_2818x1879.jpg'],
+];
+
 export function resolveMediaUrl(url: string | undefined, fallback = heroSaudiInfraImg): string {
   if (!url) return fallback;
   const trimmed = url.trim();
@@ -69,4 +87,17 @@ export function resolveMediaUrl(url: string | undefined, fallback = heroSaudiInf
     LEGACY_CLIENT_LOGO_REPLACEMENTS[trimmed] ||
     trimmed
   );
+}
+
+export function getFallbackMediaUrl(url: string): string | null {
+  if (!url || url.includes('/images/clients/')) return null;
+  for (const [key, fallbackPath] of PDF_SHOWCASE_FALLBACKS) {
+    if (url.includes(key)) {
+      return fallbackPath;
+    }
+  }
+  if (!url.includes('/images/pdf_extracted/')) {
+    return '/images/pdf_extracted/img_158_3000x1688.jpg';
+  }
+  return null;
 }
