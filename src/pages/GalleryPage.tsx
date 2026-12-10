@@ -100,7 +100,7 @@ export const GalleryPage: React.FC = () => {
                 onClick={() => setLightboxIndex(index)}
                 className="group text-start bg-white border border-slate-200 hover:border-[#1A6FA8] rounded-lg overflow-hidden transition-all duration-200 flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1A6FA8]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B323D]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
                   <ResilientImage
                     src={photo.src}
                     alt={t(photo.title.en, photo.title.ar)}

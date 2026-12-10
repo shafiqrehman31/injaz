@@ -57,14 +57,16 @@ const BOOTSTRAPPED_ADMINS = [
 ];
 
 const GALLERY_PRESET_IMAGES = [
+  '/src/assets/images/hero_saudi_infrastructure_1796898633684.jpg',
+  '/src/assets/images/steel_structure_erection_1796898631267.jpg',
+  '/src/assets/images/mep_industrial_piping_1796898631817.jpg',
+  '/src/assets/images/security_ptz_surveillance_1796898632719.jpg',
+  '/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg',
+  '/src/assets/images/industrial_logistics_complex_1796898634339.jpg',
   '/images/pdf_extracted/img_493_768x576.jpg',
   '/images/pdf_extracted/img_494_468x624.jpg',
   '/images/pdf_extracted/img_497_546x728.jpg',
-  '/images/pdf_extracted/flate_507_480x640.png',
   '/images/pdf_extracted/img_505_547x610.jpg',
-  '/images/pdf_extracted/flate_397_1024x683.png',
-  '/images/pdf_extracted/flate_395_677x506.png',
-  '/images/pdf_extracted/flate_405_1440x735.png',
   '/images/pdf_extracted/img_332_576x768.jpg',
   '/images/pdf_extracted/img_334_694x925.jpg',
   '/images/pdf_extracted/img_345_480x640.jpg',
@@ -1651,7 +1653,7 @@ const ClientsManager: React.FC<{ clients: any[]; notify: (m: string) => void }> 
     nameEn: '',
     nameAr: '',
     sector: 'energy',
-    logo: '/images/clients/aramco.png',
+    logo: '/images/clients/aramco.svg',
     order: clients.length + 1,
   });
 
@@ -1668,7 +1670,7 @@ const ClientsManager: React.FC<{ clients: any[]; notify: (m: string) => void }> 
         updatedAt: serverTimestamp(),
       });
       notify('Client saved.');
-      setForm({ id: '', nameEn: '', nameAr: '', sector: 'energy', logo: '/images/clients/aramco.png', order: clients.length + 1 });
+      setForm({ id: '', nameEn: '', nameAr: '', sector: 'energy', logo: '/images/clients/aramco.svg', order: clients.length + 1 });
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, `cms_clients/${id}`);
     }
@@ -1698,7 +1700,7 @@ const ClientsManager: React.FC<{ clients: any[]; notify: (m: string) => void }> 
           {clients.map((c) => (
             <div key={c.id} className="border border-slate-200 rounded p-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-10 bg-[#062028] rounded flex items-center justify-center p-1.5 shrink-0">
+                <div className="w-12 h-10 bg-white border border-slate-200 rounded flex items-center justify-center p-1.5 shrink-0">
                   <img src={c.logo} alt={c.name.en} className="max-h-full max-w-full object-contain" />
                 </div>
                 <div className="min-w-0">

@@ -34,19 +34,19 @@ export const ClientsPage: React.FC = () => {
         image="/images/pdf_extracted/img_222_1703x1133.jpg"
       />
 
-      <section className="py-14 lg:py-20 bg-[#0B323D] text-white">
+      <section className="py-14 lg:py-20 bg-[#F7FAFC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <p className="text-xs font-semibold text-[#7AB8E5] tracking-wide mb-2">
+              <p className="text-xs font-semibold text-[#1A6FA8] tracking-wide mb-2">
                 {t('Client Ecosystem', 'منظومة العملاء')}
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B323D]">
                 {t(`${clients.length}+ Enterprise & Government Entities`, `أكثر من ${clients.length} جهة حكومية وصناعية كبرى`)}
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-1.5 p-1 bg-[#062028] border border-white/10 rounded-lg self-start md:self-auto">
+            <div className="flex flex-wrap gap-1.5 p-1 bg-slate-200/75 rounded-lg self-start md:self-auto">
               {[
                 { key: 'all' as const, en: 'All Sectors', ar: 'جميع القطاعات' },
                 { key: 'energy' as const, en: 'Energy & Petrochemical', ar: 'الطاقة والبتروكيماويات' },
@@ -59,8 +59,8 @@ export const ClientsPage: React.FC = () => {
                   onClick={() => setSector(tab.key)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                     sector === tab.key
-                      ? 'bg-[#7AB8E5] text-[#062028] font-semibold'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'bg-white text-[#0B323D] shadow-sm font-semibold'
+                      : 'text-slate-600 hover:text-[#0B323D]'
                   }`}
                 >
                   {t(tab.en, tab.ar)}
@@ -73,7 +73,7 @@ export const ClientsPage: React.FC = () => {
             {filteredClients.map((client) => (
               <div
                 key={client.id}
-                className="bg-[#062028] border border-white/10 hover:border-[#7AB8E5]/60 rounded-lg p-5 flex flex-col items-center justify-between gap-3 h-36 transition-colors"
+                className="bg-white border border-slate-200 hover:border-[#1A6FA8]/60 hover:shadow-sm rounded-lg p-5 flex flex-col items-center justify-between gap-3 h-36 transition-all"
               >
                 <div className="flex-1 flex items-center justify-center w-full">
                   <ResilientImage
@@ -83,7 +83,7 @@ export const ClientsPage: React.FC = () => {
                     className="max-h-14 max-w-full object-contain"
                   />
                 </div>
-                <span className="text-xs text-slate-300 text-center font-medium truncate w-full">
+                <span className="text-xs text-slate-600 text-center font-medium truncate w-full">
                   {t(client.name.en, client.name.ar)}
                 </span>
               </div>

@@ -41,7 +41,7 @@ export const ProjectsPage: React.FC = () => {
             'سجل حافل بالتنفيذ المباشر والباطن لصالح أرامكو السعودية والهيئة الملكية وسابك ومرافق وياسرف وكبرى شركات المقاولات العالمية.'
         )}
         breadcrumb={t(navMeta?.en || 'Projects', navMeta?.ar || 'المشاريع')}
-        image="/images/pdf_extracted/img_334_694x925.jpg"
+        image="/src/assets/images/industrial_logistics_complex_1796898634339.jpg"
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">
@@ -109,7 +109,7 @@ export const ProjectsPage: React.FC = () => {
                   onClick={() => setSelectedProject(project)}
                   className="group text-start bg-white border border-slate-200 hover:border-[#1A6FA8] rounded-lg overflow-hidden transition-all duration-200 flex flex-col cursor-pointer"
                 >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#0B323D]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
                     <ResilientImage
                       src={project.image}
                       alt={t(project.title.en, project.title.ar)}

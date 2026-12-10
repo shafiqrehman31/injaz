@@ -55,7 +55,7 @@ export const ServicesPage: React.FC = () => {
             'سبعة أقسام متخصصة تشمل السياج الأمني بمواصفات أرامكو، أنظمة المراقبة الذكية، الأعمال الميكانيكية والحديد، الحفر، السفلتة، الأعمال المدنية، وتوريد الكوادر المعتمدة.'
         )}
         breadcrumb={t(navMeta?.en || 'Services', navMeta?.ar || 'الخدمات')}
-        image="/images/pdf_extracted/flate_397_1024x683.png"
+        image="/src/assets/images/steel_structure_erection_1796898631267.jpg"
       />
 
       {/* Interactive Division Explorer */}
@@ -137,7 +137,7 @@ export const ServicesPage: React.FC = () => {
 
             {/* Active Division Photo Grid */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 bg-[#0B323D]">
+              <div className="aspect-[16/10] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <ResilientImage
                   src={activeDivision.image}
                   alt={t(activeDivision.title.en, activeDivision.title.ar)}
@@ -149,7 +149,7 @@ export const ServicesPage: React.FC = () => {
                   {activeDivision.gallery.slice(1, 4).map((img, i) => (
                     <div
                       key={i}
-                      className="aspect-[4/3] rounded-md overflow-hidden border border-slate-200 bg-[#0B323D]"
+                      className="aspect-[4/3] rounded-md overflow-hidden border border-slate-200 bg-slate-100"
                     >
                       <ResilientImage
                         src={img}
@@ -232,30 +232,30 @@ export const ServicesPage: React.FC = () => {
       {/* Heavy Equipment Rental & Camp Catering */}
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-[#0B323D] text-white rounded-lg p-8 space-y-5">
+          <div className="bg-[#F7FAFC] border border-slate-200 border-t-4 border-t-[#0B323D] rounded-lg p-8 space-y-5">
             <div className="flex items-center gap-3">
-              <Truck className="w-6 h-6 text-[#7AB8E5]" aria-hidden="true" />
-              <h2 className="text-xl font-bold text-white">
+              <Truck className="w-6 h-6 text-[#1A6FA8]" aria-hidden="true" />
+              <h2 className="text-xl font-bold text-[#0B323D]">
                 {t('Heavy Equipment & Utility Fleet Rental', 'تأجير المعدات الثقيلة ومركبات الخدمة')}
               </h2>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-700 leading-relaxed">
               {t(
                 'Well-maintained heavy earthmoving machinery, cranes, and support vehicles available with certified operators for short- and long-term mobilization.',
                 'أسطول حديث من المعدات الثقيلة والرافعات ومركبات الخدمة متاح للتأجير مع مشغلين معتمدين للمشاريع القصيرة والطويلة.'
               )}
             </p>
-            <ul className="space-y-2 text-sm text-slate-200 pt-2">
+            <ul className="space-y-2 text-sm text-slate-700 pt-2">
               {HEAVY_EQUIPMENT_FLEET.map((eq, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#7AB8E5] shrink-0 mt-0.5" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1A6FA8] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{t(eq.en, eq.ar)}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#EEF4F8] border border-slate-200 rounded-lg p-8 flex flex-col justify-between space-y-6">
+          <div className="bg-[#EEF4F8] border border-slate-200 border-t-4 border-t-[#1A6FA8] rounded-lg p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Utensils className="w-6 h-6 text-[#1A6FA8]" aria-hidden="true" />

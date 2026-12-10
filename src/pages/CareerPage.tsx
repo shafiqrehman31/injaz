@@ -93,7 +93,7 @@ export const CareerPage: React.FC = () => {
             'انضم إلى فريقنا الذي يضم أكثر من 500 مهندس وضابط سلامة وفني لحام ومشغلي معدات معتمدين في مشاريع المملكة.'
         )}
         breadcrumb={t(navMeta?.en || 'Career', navMeta?.ar || 'الوظائف')}
-        image="/images/pdf_extracted/img_332_576x768.jpg"
+        image="/src/assets/images/heavy_earthwork_fleet_1796898633025.jpg"
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">

@@ -89,7 +89,7 @@ export const AboutPage: React.FC = () => {
             'مؤسسة إنجاز المتفوقين للمقاولات العامة — نجمع بين الخبرة الفنية والكوادر المعتمدة وأعلى معايير السلامة في المملكة العربية السعودية.'
         )}
         breadcrumb={t(navMeta?.en || 'About Us', navMeta?.ar || 'من نحن')}
-        image="/images/pdf_extracted/img_702_2074x1556.jpg"
+        image="/images/pdf_extracted/img_729_2818x1879.jpg"
       />
 
       {/* Company Overview & CEO Leadership */}
@@ -142,7 +142,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="h-full min-h-[300px] rounded-lg overflow-hidden border border-slate-200 bg-[#0B323D]">
+              <div className="h-full min-h-[300px] rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
                 <ResilientImage
                   src="/images/pdf_extracted/img_657_1771x1181.jpg"
                   alt={t('Urban architectural skyline at dusk', 'أفق عمراني حديث عند الغروب')}
@@ -155,15 +155,15 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-16 bg-[#0B323D] text-white">
+      <section className="py-16 bg-[#EEF4F8] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-[#062028] border border-white/10 rounded-lg p-8 space-y-4">
+            <div className="bg-white border border-slate-200 border-t-4 border-t-[#0B323D] rounded-lg p-8 space-y-4 shadow-sm">
               <div className="flex items-center gap-3">
-                <Compass className="w-6 h-6 text-[#7AB8E5]" aria-hidden="true" />
-                <h2 className="text-xl font-bold text-[#7AB8E5]">{t('Our Vision', 'رؤيتنا')}</h2>
+                <Compass className="w-6 h-6 text-[#1A6FA8]" aria-hidden="true" />
+                <h2 className="text-xl font-bold text-[#0B323D]">{t('Our Vision', 'رؤيتنا')}</h2>
               </div>
-              <p className="text-slate-200 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
                 {t(
                   'To provide quality, efficient, effective, and competitive services across industries throughout the Kingdom of Saudi Arabia—building upon our engineering philosophy to adapt safety and quality standards to complex projects and become a leading Construction Business House in the Kingdom.',
                   'تقديم خدمات عالية الجودة والكفاءة والتنافسية لمختلف القطاعات في المملكة العربية السعودية، والارتقاء بمعايير الهندسة والسلامة لمواكبة تعقيد المشاريع الحديثة لنكون من أنجح مؤسسات المقاولات في المملكة.'
@@ -171,12 +171,12 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="bg-[#062028] border border-white/10 rounded-lg p-8 space-y-4">
+            <div className="bg-white border border-slate-200 border-t-4 border-t-[#1A6FA8] rounded-lg p-8 space-y-4 shadow-sm">
               <div className="flex items-center gap-3">
-                <Target className="w-6 h-6 text-[#7AB8E5]" aria-hidden="true" />
-                <h2 className="text-xl font-bold text-[#7AB8E5]">{t('Our Mission', 'رسالتنا')}</h2>
+                <Target className="w-6 h-6 text-[#1A6FA8]" aria-hidden="true" />
+                <h2 className="text-xl font-bold text-[#0B323D]">{t('Our Mission', 'رسالتنا')}</h2>
               </div>
-              <p className="text-slate-200 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
                 {t(
                   'To serve as a comprehensive single-point service provider for the industrial, commercial, and residential sectors—delivering tailored construction, fencing, and surveillance projects powered by high-grade technology and uncompromised safety for Men, Materials, and Machinery.',
                   'أن نكون مزود خدمات متكامل وشامل للقطاع الصناعي والتجاري والسكني، من خلال تنفيذ المشاريع الفريدة وتبني أحدث التقنيات مع إعطاء الأولوية القصوى لسلامة الأفراد والمواد والمعدات.'

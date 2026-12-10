@@ -80,42 +80,42 @@ export const ContactPage: React.FC = () => {
             'تواصل مع مقرنا الرئيسي في الجبيل لطلبات العروض الفنية والمالية، معاينة مواقع السياج الأمني، وتوريد القوى العاملة المعتمدة.'
         )}
         breadcrumb={t(navMeta?.en || 'Contact', navMeta?.ar || 'تواصل معنا')}
-        image="/images/pdf_extracted/img_222_1703x1133.jpg"
+        image="/images/pdf_extracted/img_657_1771x1181.jpg"
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Contact Information Sidebar */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#0B323D] text-white rounded-lg p-8 space-y-6">
+            <div className="bg-white border border-slate-200 border-t-4 border-t-[#0B323D] rounded-lg p-8 space-y-6 shadow-sm">
               <div>
-                <p className="text-xs font-semibold text-[#7AB8E5] tracking-wide mb-1">
+                <p className="text-xs font-semibold text-[#1A6FA8] tracking-wide mb-1">
                   {t('Headquarters — Kingdom of Saudi Arabia', 'المقر الرئيسي — المملكة العربية السعودية')}
                 </p>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-[#0B323D]">
                   {t('Direct Contact Details', 'بيانات الاتصال المباشر')}
                 </h2>
               </div>
 
               <div className="space-y-5 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-[#7AB8E5] shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin className="w-5 h-5 text-[#1A6FA8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">{t('Office Address', 'عنوان المكتب')}</p>
-                    <p className="text-slate-300 mt-0.5 leading-relaxed">
+                    <p className="font-semibold text-[#0B323D]">{t('Office Address', 'عنوان المكتب')}</p>
+                    <p className="text-slate-600 mt-0.5 leading-relaxed">
                       {t(settings.addressEn, settings.addressAr)}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Phone className="w-5 h-5 text-[#7AB8E5] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone className="w-5 h-5 text-[#1A6FA8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">{t('Phone & WhatsApp', 'الهاتف والواتساب')}</p>
+                    <p className="font-semibold text-[#0B323D]">{t('Phone & WhatsApp', 'الهاتف والواتساب')}</p>
                     <a
                       href={`tel:${phoneClean || COMPANY_INFO.phoneRaw}`}
                       dir="ltr"
-                      className="text-[#7AB8E5] hover:text-white transition-colors tabular-nums mt-0.5 inline-block"
+                      className="text-[#1A6FA8] hover:text-[#0B323D] font-medium transition-colors tabular-nums mt-0.5 inline-block"
                     >
                       {settings.phone}
                     </a>
@@ -123,12 +123,12 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#7AB8E5] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Mail className="w-5 h-5 text-[#1A6FA8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">{t('Direct Email', 'البريد الإلكتروني')}</p>
+                    <p className="font-semibold text-[#0B323D]">{t('Direct Email', 'البريد الإلكتروني')}</p>
                     <a
                       href={`mailto:${settings.email}`}
-                      className="text-[#7AB8E5] hover:text-white transition-colors break-all mt-0.5 inline-block"
+                      className="text-[#1A6FA8] hover:text-[#0B323D] font-medium transition-colors break-all mt-0.5 inline-block"
                     >
                       {settings.email}
                     </a>
@@ -136,22 +136,22 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-[#7AB8E5] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Clock className="w-5 h-5 text-[#1A6FA8] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">{t('Business Hours', 'ساعات العمل')}</p>
-                    <p className="text-slate-300 mt-0.5">
+                    <p className="font-semibold text-[#0B323D]">{t('Business Hours', 'ساعات العمل')}</p>
+                    <p className="text-slate-600 mt-0.5">
                       {t('Sunday – Thursday: 8:00 AM – 5:00 PM', 'الأحد – الخميس: 8:00 صباحاً – 5:00 مساءً')}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-white/10 flex flex-wrap gap-3">
+              <div className="pt-5 border-t border-slate-200 flex flex-wrap gap-3">
                 <a
                   href="https://maps.google.com/?q=4674+Prince+Nayif+Street+Al+Jubail+35514+Saudi+Arabia"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#062028] bg-[#7AB8E5] hover:bg-[#93C7ED] rounded transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0B323D] hover:bg-[#124857] rounded transition-colors"
                 >
                   <span>{t('Open in Google Maps', 'فتح الموقع في خرائط جوجل')}</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -160,7 +160,7 @@ export const ContactPage: React.FC = () => {
                   href={COMPANY_INFO.profilePdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white border border-white/25 hover:border-[#7AB8E5] rounded transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0B323D] bg-[#F7FAFC] border border-slate-300 hover:border-[#0B323D] rounded transition-colors"
                 >
                   <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{t('Profile PDF', 'الملف التعريفي')}</span>

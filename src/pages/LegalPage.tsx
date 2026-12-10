@@ -27,6 +27,7 @@ export const LegalPage: React.FC = () => {
           'السياسات القانونية والحوكمة والخصوصية والسلامة — مؤسسة إنجاز المتفوقين للمقاولات العامة.'
         )}
         breadcrumb={t('Legal & Compliance', 'السياسات القانونية')}
+        image="/images/pdf_extracted/img_729_2818x1879.jpg"
       />
 
       <section className="py-14 lg:py-20 bg-[#F7FAFC]">
